@@ -11,24 +11,13 @@ type Chain struct {
 }
 
 type stateForChain struct {
-	T float64
-	R float64
+	T  float64
+	R  float64
 	Nu float64
 }
 
 func TraceOrbit(el elements.Elements, mu, duration, dt float64) Chain {
-	chain := Chain{}
-	n := el.MeanMotion(mu)
-	for t := 0.0; t < duration; t += dt {
-		m := n * t
-		an, err := elements.Anomalies(el, m)
-		if err != nil {
-			continue
-		}
-		r := el.RadiusAtNuAt(an.Nu)
-		chain.Points = append(chain.Points, stateForChain{T: t, R: r, Nu: an.Nu})
-	}
-	return chain
+	return Chain{Points: fillTrace(el, mu, duration, dt)}
 }
 
 func (c Chain) Length() int {
