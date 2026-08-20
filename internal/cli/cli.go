@@ -59,7 +59,7 @@ func RunPropagate(args []string, stdout, stderr io.Writer) int {
 		return 0
 	}
 
-	el, err := in.ToElements()
+	el, err := commitCLIElements(in)
 	if err != nil {
 		fmt.Fprintf(stderr, "error: %v\n", err)
 		return 1
