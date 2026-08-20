@@ -10,19 +10,7 @@ type TimePoint struct {
 }
 
 func OrbitPoints(el Elements, mu, t0, dt float64, n int) []TimePoint {
-	points := []TimePoint{}
-	n0 := el.MeanMotion(mu)
-	for i := 0; i < n; i++ {
-		t := t0 + float64(i)*dt
-		m := n0 * t
-		an, err := Anomalies(el, m)
-		if err != nil {
-			continue
-		}
-		r := el.RadiusAtNuAt(an.Nu)
-		points = append(points, TimePoint{M: an.M, E: an.E, Nu: an.Nu, R: r})
-	}
-	return points
+	return fillOrbitPoints(el, mu, t0, dt, n)
 }
 
 func RadiusExtrema(el Elements) (min, max float64) {
