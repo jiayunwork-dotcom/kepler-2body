@@ -26,7 +26,7 @@ func Propagate(el elements.Elements, m float64, mu float64) (Result, error) {
 	}
 	work := el
 	work.Nu = an.Nu
-	st, err := state.FromElements(work, mu)
+	st, err := bindState(work, mu)
 	if err != nil {
 		return Result{}, err
 	}
