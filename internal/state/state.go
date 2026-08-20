@@ -99,33 +99,7 @@ func FromElements(el elements.Elements, mu float64) (State, error) {
 	if err := el.Validate(); err != nil {
 		return State{}, err
 	}
-	p := el.SemiLatusRectum()
-	r := el.RadiusAtNu()
-	nu := el.Nu
-	cosNu := math.Cos(nu)
-	sinNu := math.Sin(nu)
-	e := el.E
-
-	// position in perifocal frame
-	xPeri := r * cosNu
-	yPeri := r * sinNu
-	zPeri := 0.0
-
-	// velocity in perifocal frame
-	h := math.Sqrt(mu * p)
-	vxPeri := -mu / h * sinNu
-	vyPeri := mu / h * (e + cosNu)
-	vzPeri := 0.0
-
-	// rotate: argument of perigee (z), then inclination (x), then RAAN (z)
-	r1 := RotateZ(RVector{X: xPeri, Y: yPeri, Z: zPeri}, el.W)
-	r2 := RotateX(r1, el.I)
-	r3 := RotateZ(r2, el.Omega)
-
-	v1 := RotateZV(VVector{X: vxPeri, Y: vyPeri, Z: vzPeri}, el.W)
-	v2 := RotateXV(v1, el.I)
-	v3 := RotateZV(v2, el.Omega)
-
+	r3, v3 := buildPerifocal(el, mu)
 	return State{
 		R: RVector{X: r3.X, Y: r3.Y, Z: r3.Z},
 		V: VVector{X: v3.X, Y: v3.Y, Z: v3.Z},
