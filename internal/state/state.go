@@ -117,7 +117,14 @@ func FromElements(el elements.Elements, mu float64) (State, error) {
 	vyPeri := mu / h * (e + cosNu)
 	vzPeri := 0.0
 
-	r3, v3 := applyInertial(el, RVector{X: xPeri, Y: yPeri, Z: zPeri}, VVector{X: vxPeri, Y: vyPeri, Z: vzPeri})
+	// rotate: argument of perigee (z), then inclination (x), then RAAN (z)
+	r1 := RotateZ(RVector{X: xPeri, Y: yPeri, Z: zPeri}, el.W)
+	r2 := RotateX(r1, el.I)
+	r3 := RotateZ(r2, el.Omega)
+
+	v1 := RotateZV(VVector{X: vxPeri, Y: vyPeri, Z: vzPeri}, el.W)
+	v2 := RotateXV(v1, el.I)
+	v3 := RotateZV(v2, el.Omega)
 
 	return State{
 		R: RVector{X: r3.X, Y: r3.Y, Z: r3.Z},
