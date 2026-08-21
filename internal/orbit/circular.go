@@ -35,7 +35,16 @@ func (c Circular) State(mu float64) state.State {
 }
 
 func HohmannDeltaV(r1, r2, mu float64) float64 {
-	return applyHohmann(r1, r2, mu)
+	if r1 <= 0 || r2 <= 0 {
+		return 0
+	}
+	v1 := math.Sqrt(mu / r1)
+	at := math.Sqrt(mu * (2/r1 - 1/((r1+r2)/2)))
+	dv1 := at - v1
+	v2 := math.Sqrt(mu / r2)
+	at2 := math.Sqrt(mu * (2/r2 - 1/((r1+r2)/2)))
+	dv2 := v2 - at2
+	return math.Abs(dv1) + math.Abs(dv2)
 }
 
 func TransferTime(r1, r2, mu float64) float64 {
@@ -63,7 +72,7 @@ func RadialSpeed(r, mu, a, e float64) float64 {
 	if r <= 0 {
 		return 0
 	}
-	return math.Sqrt(mu / a * (e*e - 1 + 2*a/r))
+	return math.Sqrt(mu/a * (e*e - 1 + 2*a/r))
 }
 
 func SemiLatusFromRV(st state.State, mu float64) float64 {
