@@ -21,7 +21,16 @@ type Elements struct {
 }
 
 func New(a, e, i, omega, w, nu float64) (Elements, error) {
-	return commitElements(a, e, i, omega, w, nu)
+	if a <= 0 {
+		return Elements{}, ErrNegativeSemiMajor
+	}
+	if e < 0 || e >= 1 {
+		if e >= 1 {
+			return Elements{}, ErrOrbitTypeUnsupported
+		}
+		return Elements{}, ErrEccentricityRange
+	}
+	return Elements{A: a, E: e, I: i, Omega: omega, W: w, Nu: nu}, nil
 }
 
 func (el Elements) Validate() error {
