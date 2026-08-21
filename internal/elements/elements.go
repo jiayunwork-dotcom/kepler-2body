@@ -64,7 +64,10 @@ func (el Elements) RadiusAtNuAt(nu float64) float64 {
 }
 
 func (el Elements) Period(mu float64) float64 {
-	return applyPeriod(el.A, mu)
+	if mu <= 0 {
+		return 0
+	}
+	return 2 * math.Pi * math.Sqrt(el.A*el.A*el.A/mu)
 }
 
 func (el Elements) MeanMotion(mu float64) float64 {
